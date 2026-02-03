@@ -5,18 +5,18 @@ import CreateProductPage from './pages/CreateProductPage';
 import Layout from './components/Layout';
 
 function App() {
-  return (
-    <Router basename="/product-cards-test-task">
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Navigate to="/products" replace />} />
-          <Route path="products" element={<ProductListPage />} />
-          <Route path="products/:id" element={<ProductDetailPage />} />
-          <Route path="create-product" element={<CreateProductPage />} />
-        </Route>
-      </Routes>
-    </Router>
-  );
+	return (
+		<Router basename="/product-cards-test-task">
+			<Routes>
+				<Route path="/" element={<Layout />}>
+					<Route index element={<Navigate to="/products" replace />} />
+					<Route path="products" element={<ProductListPage />} />
+					<Route path="products/:id" element={<ProductDetailPage />} />
+					<Route path="create-product" element={<CreateProductPage />} />
+				</Route>
+			</Routes>
+		</Router>
+	);
 }
 
 export default App;
