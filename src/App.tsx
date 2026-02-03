@@ -6,7 +6,7 @@ import Layout from './components/Layout';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/product-cards-test-task">
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Navigate to="/products" replace />} />
