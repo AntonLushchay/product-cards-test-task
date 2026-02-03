@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Redirecting...</title>
+		<script>
+			// GitHub Pages SPA redirect solution
+			const pathSegments = window.location.pathname.split('/').filter(Boolean);
+			const repo = 'product-cards-test-task';
+
+			// Remove repo name from path
+			if (pathSegments[0] === repo) {
+				pathSegments.shift();
+			}
+
+			// Check if the path is for a product
+			if (pathSegments[0] === 'products' && pathSegments[1]) {
+				// Redirect to the product page if it exists
+				window.location.replace(
+					window.location.origin + '/' + repo + '/products/' + pathSegments[1]
+				);
+			} else {
+				// Redirect to the main page
+				window.location.replace(window.location.origin + '/' + repo + '/');
+			}
+		</script>
+	</head>
+	<body>
+		Redirecting...
+	</body>
+</html>

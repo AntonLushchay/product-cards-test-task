@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
 	Box,
@@ -12,11 +12,12 @@ import {
 	Dialog,
 	DialogTitle,
 	DialogContent,
+	CircularProgress,
 } from '@mui/material';
 import { ArrowBack, Edit, Favorite, FavoriteBorder } from '@mui/icons-material';
 import { useAppSelector, useAppDispatch } from '../hooks/redux';
 import { selectProductById } from '../features/products/productsSelectors';
-import { toggleLike } from '../features/products/productsSlice';
+import { toggleLike, fetchProducts } from '../features/products/productsSlice';
 import ProductForm from '../components/ProductForm';
 
 const ProductDetailPage: React.FC = () => {
@@ -24,8 +25,23 @@ const ProductDetailPage: React.FC = () => {
 	const navigate = useNavigate();
 	const dispatch = useAppDispatch();
 	const product = useAppSelector(selectProductById(Number(id)));
+	const { status } = useAppSelector((state) => state.products);
 
 	const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
+	useEffect(() => {
+		if (status === 'idle') {
+			dispatch(fetchProducts());
+		}
+	}, [status, dispatch]);
+
+	if (status === 'loading') {
+		return (
+			<Box textAlign="center" sx={{ mt: 8 }}>
+				<CircularProgress />
+			</Box>
+		);
+	}
 
 	if (!product) {
 		return (

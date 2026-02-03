@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import ProductListPage from './pages/ProductListPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CreateProductPage from './pages/CreateProductPage';
@@ -6,7 +6,7 @@ import Layout from './components/Layout';
 
 function App() {
 	return (
-		<Router basename="/product-cards-test-task">
+		<Router>
 			<Routes>
 				<Route path="/" element={<Layout />}>
 					<Route index element={<Navigate to="/products" replace />} />
