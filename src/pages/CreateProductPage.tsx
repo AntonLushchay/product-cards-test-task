@@ -5,30 +5,26 @@ import { ArrowBack } from '@mui/icons-material';
 import ProductForm from '../components/ProductForm';
 
 const CreateProductPage: React.FC = () => {
-  const navigate = useNavigate();
+	const navigate = useNavigate();
 
-  const handleSuccess = () => {
-    navigate('/products');
-  };
+	const handleSuccess = () => {
+		navigate('/products');
+	};
 
-  return (
-    <Box>
-      <Button
-        startIcon={<ArrowBack />}
-        onClick={() => navigate('/products')}
-        sx={{ mb: 3 }}
-      >
-        Back to list
-      </Button>
+	return (
+		<Box>
+			<Button startIcon={<ArrowBack />} onClick={() => navigate('/products')} sx={{ mb: 3 }}>
+				Back to list
+			</Button>
 
-      <Paper sx={{ p: { xs: 2, md: 4 }, maxWidth: 800, mx: 'auto' }}>
-        <Typography variant="h4" gutterBottom align="center">
-          Create New Product
-        </Typography>
-        <ProductForm onSuccess={handleSuccess} onCancel={() => navigate('/products')} />
-      </Paper>
-    </Box>
-  );
+			<Paper sx={{ p: { xs: 2, md: 4 }, maxWidth: 800, mx: 'auto' }}>
+				<Typography variant="h4" gutterBottom align="center">
+					Create New Product
+				</Typography>
+				<ProductForm onSuccess={handleSuccess} onCancel={() => navigate('/products')} />
+			</Paper>
+		</Box>
+	);
 };
 
 export default CreateProductPage;
